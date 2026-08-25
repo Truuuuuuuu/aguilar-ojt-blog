@@ -1,20 +1,33 @@
-import { Button } from "@/components/ui/button"
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
+import Home from "./pages/Home"
+import Weekly from "./pages/Weekly"
+import Socials from "./pages/Socials"
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <main className="flex w-full justify-center">
+      <Tabs defaultValue="home" className="mx-auto w-full max-w-5xl p-5">
+        <TabsList
+          variant="line"
+          className="sticky top-0 z-50 flex w-full justify-center bg-background"
+        >
+          <TabsTrigger value="home">Home</TabsTrigger>
+          <TabsTrigger value="weekly">Weekly</TabsTrigger>
+          <TabsTrigger value="socials">Socials</TabsTrigger>
+        </TabsList>
+        <TabsContent value="home">
+          <Home />
+        </TabsContent>
+
+        <TabsContent value="weekly">
+          <Weekly />
+        </TabsContent>
+
+        <TabsContent value="socials">
+          <Socials />
+        </TabsContent>
+      </Tabs>
+    </main>
   )
 }
 

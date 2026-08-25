@@ -1,0 +1,71 @@
+import AccordionGallery from "./AccordionGallery"
+
+type WeeklyCardProps = {
+  id: number
+  title: string
+  description: string
+}
+
+const WeeklyCard = ({ id, title, description }: WeeklyCardProps) => {
+  const items = [
+    {
+      image: "https://picsum.photos/id/1015/900/1200",
+      label: "Canyon",
+      link: "#",
+    },
+    {
+      image: "https://picsum.photos/id/1018/900/1200",
+      label: "Ridgeline",
+      link: "#",
+    },
+    {
+      image: "https://picsum.photos/id/1039/900/1200",
+      label: "Falls",
+      link: "#",
+    },
+    {
+      image: "https://picsum.photos/id/1043/900/1200",
+      label: "Harbour",
+      link: "#",
+    },
+    {
+      image: "https://picsum.photos/id/1044/900/1200",
+      label: "Skyline",
+      link: "#",
+    },
+  ]
+  return (
+    <div className="border-b-2 pb-5">
+      <p className="text-sm font-extralight opacity-50">WEEK</p>
+      <h1 className="mb-5 text-4xl font-semibold">
+        {String(id).padStart(2, "0")} — {title}
+      </h1>
+      <AccordionGallery
+        items={items}
+        defaultIndex={2}
+        expandRatio={0.52}
+        trigger="hover"
+        accentColor="#ffffff"
+        overlayColor="#060010"
+        textColor="#ffffff"
+        grayscale
+        showLabels
+        duration={0.6}
+        ease="power3.out"
+        parallax={0.5}
+        tilt={8}
+        stagger={0.06}
+        height={460}
+        gap={10}
+        radius={16}
+        orientation="horizontal"
+      />
+
+      <div className="mt-5 text-justify font-light">
+        <p>{description}</p>
+      </div>
+    </div>
+  )
+}
+
+export default WeeklyCard
