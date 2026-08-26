@@ -1,32 +1,46 @@
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
 import Home from "./pages/Home"
 import Weekly from "./pages/Weekly"
-import Socials from "./pages/Socials"
+import Profile from "./pages/Profile"
+import Footer from "./components/Footer"
+import { useState } from "react"
 
 export function App() {
+  const [activeTab, setActiveTab] = useState("home")
+
+  const handleExplore = (tab: string) => {
+    setActiveTab(tab)
+  }
+
   return (
-    <main className="flex w-full justify-center">
-      <Tabs defaultValue="home" className="mx-auto w-full max-w-5xl p-5">
+    <main className="mx-auto flex w-full max-w-5xl flex-col justify-center scroll-smooth">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="mx-auto w-full p-5"
+      >
         <TabsList
           variant="line"
           className="sticky top-0 z-50 flex w-full justify-center bg-background"
         >
           <TabsTrigger value="home">Home</TabsTrigger>
           <TabsTrigger value="weekly">Weekly</TabsTrigger>
-          <TabsTrigger value="socials">Socials</TabsTrigger>
+          <TabsTrigger value="profile">Profile</TabsTrigger>
         </TabsList>
         <TabsContent value="home">
-          <Home />
+          <Home onExplore={handleExplore} />
         </TabsContent>
 
         <TabsContent value="weekly">
           <Weekly />
         </TabsContent>
 
-        <TabsContent value="socials">
-          <Socials />
+        <TabsContent value="profile">
+          <Profile />
         </TabsContent>
       </Tabs>
+
+      <Footer onExplore={handleExplore} />
     </main>
   )
 }
