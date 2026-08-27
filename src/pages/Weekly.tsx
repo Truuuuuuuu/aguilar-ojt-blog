@@ -1,6 +1,13 @@
 import WeeklyCard from "@/components/weekly-card"
 
 const Weekly = () => {
+  const weeklyImages = [
+    { image: "/weekly-images/week1A.png", label: "Organizing Docs" },
+    {
+      image: "/weekly-images/week1B.png",
+      label: "Helping prepare for the event",
+    },
+  ]
   const weeklyBlogs = [
     {
       id: 1,
@@ -17,6 +24,7 @@ const Weekly = () => {
           id={blog.id}
           title={blog.title}
           description={blog.description}
+          imgSource={weeklyImages}
         />
       ))}
     </>

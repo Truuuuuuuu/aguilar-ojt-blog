@@ -1,13 +1,18 @@
 import AccordionGallery from "./AccordionGallery"
 import DriftWall from "./DriftWall"
 
+type WeeklyImages = {
+  image: string
+  label: string
+}
 type WeeklyCardProps = {
   id: number
   title: string
   description: string
+  imgSource: WeeklyImages[]
 }
 
-const WeeklyCard = ({ id, title, description }: WeeklyCardProps) => {
+const WeeklyCard = ({ id, title, description, imgSource }: WeeklyCardProps) => {
   const driftWall = [
     {
       image: "https://picsum.photos/id/1015/600/400",
@@ -26,33 +31,29 @@ const WeeklyCard = ({ id, title, description }: WeeklyCardProps) => {
     },
   ]
 
-  const items = [
-    {
-      image: "https://picsum.photos/id/1015/900/1200",
-      label: "Canyon",
-      link: "#",
-    },
-    {
-      image: "https://picsum.photos/id/1018/900/1200",
-      label: "Ridgeline",
-      link: "#",
-    },
-    {
-      image: "https://picsum.photos/id/1039/900/1200",
-      label: "Falls",
-      link: "#",
-    },
-    {
-      image: "https://picsum.photos/id/1043/900/1200",
-      label: "Harbour",
-      link: "#",
-    },
-    {
-      image: "https://picsum.photos/id/1044/900/1200",
-      label: "Skyline",
-      link: "#",
-    },
-  ]
+  // const items = [
+  //   {
+  //     image: "https://picsum.photos/id/1015/900/1200",
+  //     label: "Canyon",
+  //   },
+  //   {
+  //     image: "https://picsum.photos/id/1018/900/1200",
+  //     label: "Ridgeline",
+  //   },
+  //   {
+  //     image: "https://picsum.photos/id/1039/900/1200",
+  //     label: "Falls",
+  //   },
+  //   {
+  //     image: "https://picsum.photos/id/1043/900/1200",
+  //     label: "Harbour",
+  //   },
+  //   {
+  //     image: "https://picsum.photos/id/1044/900/1200",
+  //     label: "Skyline",
+  //   },
+  // ]
+
   return (
     <div className="border-b-2 pb-5">
       <p className="text-sm font-extralight opacity-50">WEEK</p>
@@ -60,7 +61,7 @@ const WeeklyCard = ({ id, title, description }: WeeklyCardProps) => {
         {String(id).padStart(2, "0")} — {title}
       </h1>
       <AccordionGallery
-        items={items}
+        items={imgSource}
         defaultIndex={2}
         expandRatio={0.52}
         trigger="hover"
