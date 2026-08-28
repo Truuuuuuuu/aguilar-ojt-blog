@@ -7,13 +7,32 @@ const Weekly = () => {
       image: "/weekly-images/week1B.png",
       label: "Helping prepare for the event",
     },
+    {
+      image: "/weekly-images/week1C.png",
+      label: "Printer maintenance & troubleshooting",
+    },
+    {
+      image: "/weekly-images/week1D.jpeg",
+      label: "CCTV Wiring Connection",
+    },
+    {
+      image: "/weekly-images/week1D2.jpeg",
+      label: "CCTV DVR Connection",
+    },
+    {
+      image: "/weekly-images/week1D3.jpeg",
+      label: "CCTV Working Preview",
+    },
   ]
   const weeklyBlogs = [
     {
       id: 1,
       title: "Genesis",
-      description:
-        "My first week of OJT was a meaningful and exciting start to my journey as I became familiar with the workplace, my assigned tasks, and the people I would be working with. Throughout the week, I was introduced to the organization’s work environment, procedures, and expectations while gradually adapting to my responsibilities. I was also given opportunities to assist with office tasks, particularly document encoding and organizing information, which helped me improve my accuracy, time management, and attention to detail. Although it was my first week and there were still many things to learn, the experience allowed me to apply some of the skills I have gained in college while developing new skills through actual workplace experience. Overall, Week 1 helped me gain confidence, understand the importance of professionalism and teamwork, and prepare myself for the challenges and learning opportunities ahead in my OJT journey.",
+      description: `My first week of internship was focused on getting familiar with the workplace and assisting with various administrative and technical tasks. I helped organize documents and prepare materials for an upcoming event. These activities taught me the importance of being organized, attentive to details, and prepared when working in a professional environment.
+
+      I also had the opportunity to perform printer maintenance and troubleshooting. I assisted in identifying and resolving common printer issues to keep the equipment working properly. This experience helped me improve my problem-solving skills and showed me the importance of maintaining workplace equipment to avoid disruptions.
+
+      One of the most hands-on tasks I experienced was assisting with the CCTV setup. I worked with the wiring, connected the cameras to the DVR, and helped ensure that the system was properly installed and functioning. Overall, my first week gave me valuable exposure to both technical and administrative work while helping me become more comfortable and adaptable in a professional environment.`,
     },
   ]
   return (

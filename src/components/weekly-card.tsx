@@ -106,7 +106,7 @@ const WeeklyCard = ({ id, title, description, imgSource }: WeeklyCardProps) => {
         />
       </div>
 
-      <div className="mt-5 text-justify font-light">
+      <div className="mt-5 text-justify leading-relaxed font-light whitespace-pre-line">
         <p>{description}</p>
       </div>
     </div>
