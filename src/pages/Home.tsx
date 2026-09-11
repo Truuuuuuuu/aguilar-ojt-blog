@@ -14,98 +14,98 @@ const Home = ({ onExplore }: HomeProps) => {
   const items = [
     {
       id: "1",
-      img: "https://picsum.photos/id/1015/600/900?grayscale",
-      url: "https://example.com/one",
+      img: "/weekly-images/week1/week1A.png",
+      url: "/weekly-images/week1/week1A.png",
       height: 400,
     },
     {
       id: "2",
-      img: "https://picsum.photos/id/1011/600/750?grayscale",
-      url: "https://example.com/two",
+      img: "/weekly-images/week1/week1B.png",
+      url: "/weekly-images/week1/week1B.png",
       height: 250,
     },
     {
       id: "3",
-      img: "https://picsum.photos/id/1020/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1C.png",
+      url: "/weekly-images/week1/week1C.png",
       height: 500,
     },
     {
       id: "4",
-      img: "https://picsum.photos/id/1040/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1D.jpeg",
+      url: "/weekly-images/week1/week1D.jpeg",
       height: 400,
     },
     {
       id: "5",
-      img: "https://picsum.photos/id/1019/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1D2.jpeg",
+      url: "/weekly-images/week1/week1D2.jpeg",
       height: 600,
     },
     {
       id: "6",
-      img: "https://picsum.photos/id/1010/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1D3.jpeg",
+      url: "/weekly-images/week1/week1D3.jpeg",
       height: 600,
     },
     {
       id: "7",
-      img: "https://picsum.photos/id/1025/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week2/week2A.jpeg",
+      url: "/weekly-images/week2/week2A.jpeg",
       height: 300,
     },
     {
       id: "8",
-      img: "https://picsum.photos/id/1035/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week2/week2B.jpeg",
+      url: "/weekly-images/week2/week2B.jpeg",
       height: 200,
     },
     {
       id: "9",
-      img: "https://picsum.photos/id/1025/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week2/week2C.jpeg",
+      url: "/weekly-images/week2/week2C.jpeg",
       height: 500,
     },
     {
       id: "10",
-      img: "https://picsum.photos/id/1035/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week2/week2C.jpeg",
+      url: "/weekly-images/week2/week2C.jpeg",
       height: 300,
     },
     {
       id: "11",
-      img: "https://picsum.photos/id/1025/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week2/week2C2.jpeg",
+      url: "/weekly-images/week2/week2C2.jpeg",
       height: 300,
     },
     {
       id: "12",
-      img: "https://picsum.photos/id/1010/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week2/week2D1.jpeg",
+      url: "/weekly-images/week2/week2D1.jpeg",
       height: 390,
     },
     {
       id: "13",
-      img: "https://picsum.photos/id/1025/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1M.png",
+      url: "/weekly-images/week1/week1M.png",
       height: 210,
     },
     {
       id: "14",
-      img: "https://picsum.photos/id/1010/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1N.png",
+      url: "/weekly-images/week1/week1N.png",
       height: 210,
     },
     {
       id: "15",
-      img: "https://picsum.photos/id/1015/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1O.png",
+      url: "/weekly-images/week1/week1O.png",
       height: 160,
     },
     {
       id: "16",
-      img: "https://picsum.photos/id/1015/600/800?grayscale",
-      url: "https://example.com/three",
+      img: "/weekly-images/week1/week1P.png",
+      url: "/weekly-images/week1/week1P.png",
       height: 120,
     },
   ]
@@ -237,7 +237,7 @@ const Home = ({ onExplore }: HomeProps) => {
         <div className="mt-2 flex w-full flex-col items-center justify-center">
           <h3 className="text-5xl">SAFADECO</h3>
           <p className="mb-5 text-center text-sm font-light opacity-70">
-            Salvacion Farmers Development Cooperative Savings and Credit
+            Salvacion Farmers Development Cooperative
           </p>
           <img
             src="safadeco.jpeg"
