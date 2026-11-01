@@ -5,6 +5,7 @@ import ShinyText from "@/components/ShinyText"
 import TiltedCard from "@/components/TiltedCard"
 import DomeGallery from "@/components/DomeGallery"
 import Carousel from "@/components/Carousel"
+import { team } from "@/data/team"
 
 interface HomeProps {
   onExplore: (tab: string) => void
@@ -108,13 +109,6 @@ const Home = ({ onExplore }: HomeProps) => {
       url: "/weekly-images/week1/week1P.png",
       height: 120,
     },
-  ]
-
-  const team = [
-    { name: "Jake Estera" },
-    { name: "John Mark Farenas" },
-    { name: "Ronnie Formento" },
-    { name: "Ralph Marabillo" },
   ]
 
   return (
@@ -255,9 +249,10 @@ const Home = ({ onExplore }: HomeProps) => {
           {team.map((member) => (
             <div className="flex flex-col items-center justify-center gap-2">
               <TiltedCard
-                imageSrc="https://i.scdn.co/image/ab67616d0000b273d9985092cd88bffd97653b58"
+                imageSrc={member.image}
+                hoverImageSrc={member.hoverImage}
                 altText={member.name}
-                captionText={member.name}
+                captionText={member.moniker}
                 containerHeight="180px"
                 containerWidth="180px"
                 imageHeight="180px"
