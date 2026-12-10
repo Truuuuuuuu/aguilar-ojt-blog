@@ -36,7 +36,7 @@ export function App() {
         </TabsContent>
 
         <TabsContent value="profile">
-          <Profile />
+          <Profile onExplore={handleExplore} />
         </TabsContent>
       </Tabs>
 
