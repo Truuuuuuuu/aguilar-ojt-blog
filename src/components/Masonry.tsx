@@ -253,6 +253,17 @@ const Masonry: React.FC<MasonryProps> = ({
       className="relative hidden w-full md:flex"
       style={{ height: gridHeight || undefined }}
     >
+      {/* Placeholder tiles in the final layout while the photos download */}
+      {!imagesReady &&
+        grid.map((item) => (
+          <div
+            key={`skeleton-${item.id}`}
+            aria-hidden="true"
+            className="absolute skeleton rounded-[10px]"
+            style={{ left: item.x, top: item.y, width: item.w, height: item.h }}
+          />
+        ))}
+
       {grid.map((item) => (
         <div
           key={item.id}

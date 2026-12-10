@@ -121,6 +121,8 @@ const DitheredImage = ({
       ctx.imageSmoothingEnabled = false
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.drawImage(work, 0, 0, canvas.width, canvas.height)
+      // stop the skeleton shimmer (see the `skeleton` utility in index.css)
+      canvas.setAttribute("data-loaded", "")
     }
 
     return () => {
@@ -133,7 +135,7 @@ const DitheredImage = ({
       ref={canvasRef}
       role="img"
       aria-label={alt}
-      className={cn("block select-none", className)}
+      className={cn("block skeleton select-none", className)}
       style={{ width: size, height: size }}
     />
   )

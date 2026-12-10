@@ -124,7 +124,7 @@ export default function TiltedCard({
         <motion.img
           src={imageSrc}
           alt={altText}
-          className="absolute top-0 left-0 [transform:translateZ(0)] rounded-[15px] object-cover object-[50%_15%] will-change-transform"
+          className="skeleton absolute top-0 left-0 [transform:translateZ(0)] rounded-[15px] object-cover object-[50%_15%] will-change-transform"
           style={{ width: imageWidth, height: imageHeight }}
           animate={{ opacity: hoverImageSrc && isHovered ? 0 : 1 }}
           transition={{ duration: 0.3 }}

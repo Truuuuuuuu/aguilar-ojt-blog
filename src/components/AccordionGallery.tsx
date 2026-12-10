@@ -309,7 +309,7 @@ const AccordionGallery = ({
                   src={item.image}
                   alt={item.alt || item.label || ""}
                   draggable={false}
-                  className="block h-full w-full object-cover select-none [-webkit-user-drag:none]"
+                  className="skeleton block h-full w-full object-cover select-none [-webkit-user-drag:none]"
                 />
               </span>
               <span

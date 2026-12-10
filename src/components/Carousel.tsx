@@ -121,7 +121,7 @@ function CarouselItem({
           alt={item.title}
           draggable={false}
           loading="lazy"
-          className="pointer-events-none h-56 w-full object-cover select-none"
+          className="skeleton pointer-events-none h-56 w-full object-cover select-none"
         />
       ) : (
         item.icon && (

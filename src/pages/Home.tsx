@@ -199,7 +199,7 @@ const Home = ({ onExplore }: HomeProps) => {
           <img
             src="safadeco.jpeg"
             alt="safadeco"
-            className="w-full md:h-100 md:w-130"
+            className="aspect-[2035/1380] w-full skeleton object-cover md:h-100 md:w-130"
           />
         </div>
       </section>

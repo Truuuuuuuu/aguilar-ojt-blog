@@ -131,3 +131,37 @@
     @apply font-mono;
     }
 }
+/* ---------- Skeleton loading ----------
+   `skeleton` = muted box with a soft moving shine. On an <img>, the image
+   paints over it once loaded; src/lib/image-skeletons.ts then marks the img
+   with data-loaded so the shine stops (keeps 100+ dome tiles cheap). */
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@utility skeleton {
+  background-color: var(--muted);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklch, var(--foreground) 8%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+
+  &[data-loaded] {
+    animation: none;
+    background: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

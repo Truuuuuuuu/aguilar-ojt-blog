@@ -334,7 +334,7 @@ const DriftWall = ({
     "group-focus-visible/tile:shadow-[0_24px_60px_-18px_rgba(0,0,0,0.7),0_0_0_2px_rgba(255,255,255,0.9)]"
   )
   const imgClass = cx(
-    "block h-full w-full select-none object-cover",
+    "skeleton block h-full w-full select-none object-cover",
     "[filter:grayscale(var(--dw-gray))_saturate(0.92)]",
     "transition-[filter] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
     "group-[.is-active]/tile:[filter:grayscale(0)_saturate(1.05)] group-focus-visible/tile:[filter:grayscale(0)_saturate(1.05)]"
