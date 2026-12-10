@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "thumbs": "./scripts/make-thumbs.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

@@ -192,6 +192,8 @@ const Masonry: React.FC<MasonryProps> = ({
             opacity: 1,
             ...animProps,
             ...(blurToFocus && { filter: "blur(0px)" }),
+            // drop the leftover filter so the tile isn't rasterized as a soft layer
+            ...(blurToFocus && { clearProps: "filter" }),
             duration: 0.8,
             ease: "power3.out",
             delay: index * stagger,

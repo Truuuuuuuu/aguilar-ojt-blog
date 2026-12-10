@@ -6,110 +6,38 @@ import TiltedCard from "@/components/TiltedCard"
 import DomeGallery from "@/components/DomeGallery"
 import Carousel from "@/components/Carousel"
 import { team } from "@/data/team"
+import weeklyBlogs from "@/data/weekly"
+import { thumb } from "@/lib/images"
 
 interface HomeProps {
   onExplore: (tab: string) => void
 }
 
 const Home = ({ onExplore }: HomeProps) => {
-  const items = [
-    {
-      id: "1",
-      img: "/weekly-images/week1/week1A.png",
-      url: "/weekly-images/week1/week1A.png",
-      height: 400,
-    },
-    {
-      id: "2",
-      img: "/weekly-images/week1/week1B.png",
-      url: "/weekly-images/week1/week1B.png",
-      height: 250,
-    },
-    {
-      id: "3",
-      img: "/weekly-images/week1/week1C.png",
-      url: "/weekly-images/week1/week1C.png",
-      height: 500,
-    },
-    {
-      id: "4",
-      img: "/weekly-images/week1/week1D.jpeg",
-      url: "/weekly-images/week1/week1D.jpeg",
-      height: 400,
-    },
-    {
-      id: "5",
-      img: "/weekly-images/week1/week1D2.jpeg",
-      url: "/weekly-images/week1/week1D2.jpeg",
-      height: 600,
-    },
-    {
-      id: "6",
-      img: "/weekly-images/week1/week1D3.jpeg",
-      url: "/weekly-images/week1/week1D3.jpeg",
-      height: 600,
-    },
-    {
-      id: "7",
-      img: "/weekly-images/week2/week2A.jpeg",
-      url: "/weekly-images/week2/week2A.jpeg",
-      height: 300,
-    },
-    {
-      id: "8",
-      img: "/weekly-images/week2/week2B.jpeg",
-      url: "/weekly-images/week2/week2B.jpeg",
-      height: 200,
-    },
-    {
-      id: "9",
-      img: "/weekly-images/week2/week2C.jpeg",
-      url: "/weekly-images/week2/week2C.jpeg",
-      height: 500,
-    },
-    {
-      id: "10",
-      img: "/weekly-images/week2/week2C.jpeg",
-      url: "/weekly-images/week2/week2C.jpeg",
-      height: 300,
-    },
-    {
-      id: "11",
-      img: "/weekly-images/week2/week2C2.jpeg",
-      url: "/weekly-images/week2/week2C2.jpeg",
-      height: 300,
-    },
-    {
-      id: "12",
-      img: "/weekly-images/week2/week2D1.jpeg",
-      url: "/weekly-images/week2/week2D1.jpeg",
-      height: 390,
-    },
-    {
-      id: "13",
-      img: "/weekly-images/week1/week1M.png",
-      url: "/weekly-images/week1/week1M.png",
-      height: 210,
-    },
-    {
-      id: "14",
-      img: "/weekly-images/week1/week1N.png",
-      url: "/weekly-images/week1/week1N.png",
-      height: 210,
-    },
-    {
-      id: "15",
-      img: "/weekly-images/week1/week1O.png",
-      url: "/weekly-images/week1/week1O.png",
-      height: 160,
-    },
-    {
-      id: "16",
-      img: "/weekly-images/week1/week1P.png",
-      url: "/weekly-images/week1/week1P.png",
-      height: 120,
-    },
+  const allPhotos = weeklyBlogs.flatMap((week) =>
+    week.images.map((img) => ({ ...img, week: week.id }))
+  )
+
+  const masonryHeights = [
+    400, 250, 500, 400, 600, 600, 300, 200, 500, 300, 300, 390, 210, 210, 160,
+    120,
   ]
+  const items = allPhotos.slice(0, 16).map((photo, i) => ({
+    id: String(i + 1),
+    img: thumb(photo.image),
+    url: photo.image,
+    height: masonryHeights[i % masonryHeights.length],
+  }))
+
+  const domeImages = allPhotos.map((photo) => ({
+    src: thumb(photo.image),
+    alt: photo.label,
+  }))
+
+  const circularItems = allPhotos.map((photo) => ({
+    image: thumb(photo.image, "lg"),
+    text: `Week ${photo.week}`,
+  }))
 
   return (
     <div className="space-y-10">
@@ -152,6 +80,7 @@ const Home = ({ onExplore }: HomeProps) => {
         />
         <div className="relative -mt-25 h-150 w-full md:hidden">
           <CircularGallery
+            items={circularItems}
             bend={1}
             textColor="#ffffff"
             borderRadius={0.05}
@@ -247,10 +176,13 @@ const Home = ({ onExplore }: HomeProps) => {
         </p>
         <div className="mt-2 grid grid-cols-2 justify-around gap-5 md:grid-cols-4">
           {team.map((member) => (
-            <div className="flex flex-col items-center justify-center gap-2">
+            <div
+              key={member.name}
+              className="flex flex-col items-center justify-center gap-2"
+            >
               <TiltedCard
-                imageSrc={member.image}
-                hoverImageSrc={member.hoverImage}
+                imageSrc={thumb(member.image)}
+                hoverImageSrc={thumb(member.hoverImage)}
                 altText={member.name}
                 captionText={member.moniker}
                 containerHeight="180px"
@@ -276,6 +208,7 @@ const Home = ({ onExplore }: HomeProps) => {
 
         <div className="mt-2 h-screen">
           <DomeGallery
+            images={domeImages}
             fit={0.8}
             minRadius={600}
             maxVerticalRotationDeg={0}

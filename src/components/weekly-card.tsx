@@ -1,4 +1,5 @@
 import AccordionGallery from "./AccordionGallery"
+import { thumb } from "@/lib/images"
 import DriftWall from "./DriftWall"
 
 type WeeklyImages = {
@@ -38,7 +39,10 @@ const WeeklyCard = ({ id, title, description, imgSource }: WeeklyCardProps) => {
         {String(id).padStart(2, "0")} — {title}
       </h1>
       <AccordionGallery
-        items={imgSource}
+        items={imgSource.map((img) => ({
+          ...img,
+          image: thumb(img.image, "lg"),
+        }))}
         defaultIndex={2}
         expandRatio={0.52}
         trigger="hover"
