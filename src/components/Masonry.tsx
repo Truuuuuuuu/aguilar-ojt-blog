@@ -167,6 +167,13 @@ const Masonry: React.FC<MasonryProps> = ({
     })
   }, [columns, items, width])
 
+  // Height of the tallest column, so the grid takes up real space in the
+  // layout (tiles are absolutely positioned and wouldn't otherwise).
+  const gridHeight = grid.reduce(
+    (max, item) => Math.max(max, item.y + item.h),
+    0
+  )
+
   const hasMounted = useRef(false)
 
   useLayoutEffect(() => {
@@ -241,7 +248,11 @@ const Masonry: React.FC<MasonryProps> = ({
   }
 
   return (
-    <div ref={containerRef} className="relative hidden h-full w-full md:flex">
+    <div
+      ref={containerRef}
+      className="relative hidden w-full md:flex"
+      style={{ height: gridHeight || undefined }}
+    >
       {grid.map((item) => (
         <div
           key={item.id}

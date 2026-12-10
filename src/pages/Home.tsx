@@ -8,6 +8,36 @@ import Carousel from "@/components/Carousel"
 import { team } from "@/data/team"
 import weeklyBlogs from "@/data/weekly"
 import { thumb } from "@/lib/images"
+import { cctvWork, networkWork, systemUnitWork } from "@/data/worked-on"
+
+// Tile heights for the 16-tile hero grid (also caps how many photos it shows)
+const masonryHeights = [
+  400, 250, 500, 400, 600, 600, 300, 200, 500, 300, 300, 390, 210, 210, 160,
+  120,
+]
+
+// Hero grid (16 tiles): keep the first few week 1 & 2 photos, and fill the
+// rest with one random photo from every other week, so each week appears.
+// Picked once when the page loads, so the grid doesn't reshuffle on re-render.
+const heroItems = (() => {
+  const keep = [
+    ...(weeklyBlogs[0]?.images.slice(0, 4) ?? []),
+    ...(weeklyBlogs[1]?.images.slice(0, 2) ?? []),
+  ]
+  const onePerWeek = weeklyBlogs
+    .slice(2)
+    .filter((week) => week.images.length > 0)
+    .map((week) => week.images[Math.floor(Math.random() * week.images.length)])
+
+  return [...keep, ...onePerWeek]
+    .slice(0, masonryHeights.length)
+    .map((photo, i) => ({
+      id: String(i + 1),
+      img: thumb(photo.image),
+      url: photo.image,
+      height: masonryHeights[i],
+    }))
+})()
 
 interface HomeProps {
   onExplore: (tab: string) => void
@@ -18,30 +48,34 @@ const Home = ({ onExplore }: HomeProps) => {
     week.images.map((img) => ({ ...img, week: week.id }))
   )
 
-  const masonryHeights = [
-    400, 250, 500, 400, 600, 600, 300, 200, 500, 300, 300, 390, 210, 210, 160,
-    120,
-  ]
-  const items = allPhotos.slice(0, 16).map((photo, i) => ({
-    id: String(i + 1),
-    img: thumb(photo.image),
-    url: photo.image,
-    height: masonryHeights[i % masonryHeights.length],
-  }))
-
-  const domeImages = allPhotos.map((photo) => ({
-    src: thumb(photo.image),
-    alt: photo.label,
-  }))
+  // Dome: interleave weeks (1st photo of weeks 1-12, then 2nd photo of each,
+  // ...) so every part of the dome mixes all weeks instead of one week per area.
+  const maxPerWeek = Math.max(...weeklyBlogs.map((w) => w.images.length))
+  const domeImages = Array.from({ length: maxPerWeek }, (_, round) =>
+    weeklyBlogs.flatMap((week) =>
+      week.images[round] ? [week.images[round]] : []
+    )
+  )
+    .flat()
+    .map((photo) => ({ src: thumb(photo.image), alt: photo.label }))
 
   const circularItems = allPhotos.map((photo) => ({
     image: thumb(photo.image, "lg"),
     text: `Week ${photo.week}`,
   }))
 
+  // "05 - What I worked on" carousels, using the resized photo copies
+  const workTopics = [cctvWork, networkWork, systemUnitWork].map((topic) => ({
+    title: topic.title,
+    slides: topic.slides.map((slide) => ({
+      ...slide,
+      image: thumb(slide.image),
+    })),
+  }))
+
   return (
     <div className="space-y-10">
-      <section className="flex h-screen w-full flex-col items-center md:flex-row">
+      <section className="flex h-screen w-full flex-col items-center md:h-auto md:flex-row md:pt-2">
         <div className="mt-5 flex w-full max-w-100 flex-col gap-5 px-8 md:mt-0">
           <ShinyText
             text="OJT ODYSSEY"
@@ -68,7 +102,7 @@ const Home = ({ onExplore }: HomeProps) => {
           </p>
         </div>
         <Masonry
-          items={items}
+          items={heroItems}
           ease="power3.out"
           duration={0.6}
           stagger={0.05}
@@ -214,7 +248,7 @@ const Home = ({ onExplore }: HomeProps) => {
             maxVerticalRotationDeg={0}
             segments={34}
             dragDampening={2}
-            grayscale
+            grayscale={false}
           />
         </div>
 
@@ -233,32 +267,24 @@ const Home = ({ onExplore }: HomeProps) => {
         <p className="text-md font-extralight opacity-70">
           05 - What I worked on
         </p>
-        <div className="flex flex-col items-center justify-between gap-5 py-5 md:flex-row">
-          <Carousel
-            baseWidth={300}
-            autoplay={false}
-            autoplayDelay={3000}
-            pauseOnHover={false}
-            loop={false}
-            round={false}
-          />
-
-          <Carousel
-            baseWidth={300}
-            autoplay={false}
-            autoplayDelay={3000}
-            pauseOnHover={false}
-            loop={false}
-            round={false}
-          />
-          <Carousel
-            baseWidth={300}
-            autoplay={false}
-            autoplayDelay={3000}
-            pauseOnHover={false}
-            loop={false}
-            round={false}
-          />
+        <div className="flex flex-col items-center justify-between gap-5 py-5 md:flex-row md:items-start">
+          {workTopics.map((topic) => (
+            <div key={topic.title} className="flex flex-col items-center gap-3">
+              {/* fixed height keeps carousels aligned when a title wraps */}
+              <h3 className="flex min-h-10 max-w-[300px] items-end text-center text-sm font-medium text-balance">
+                {topic.title}
+              </h3>
+              <Carousel
+                items={topic.slides}
+                baseWidth={300}
+                autoplay={false}
+                autoplayDelay={3000}
+                pauseOnHover={false}
+                loop={false}
+                round={false}
+              />
+            </div>
+          ))}
         </div>
       </section>
 

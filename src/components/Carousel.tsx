@@ -19,7 +19,9 @@ export interface CarouselItem {
   title: string
   description: string
   id: number
-  icon: React.ReactNode
+  icon?: React.ReactNode
+  /** Optional photo shown at the top of the slide (replaces the icon). */
+  image?: string
 }
 
 export interface CarouselProps {
@@ -113,12 +115,25 @@ function CarouselItem({
       }}
       transition={transition}
     >
-      <div className={`${round ? "m-0 p-0" : "mb-4 p-5"}`}>
-        <span className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-[#120F17]">
-          {item.icon}
-        </span>
-      </div>
-      <div className="p-5">
+      {item.image ? (
+        <img
+          src={item.image}
+          alt={item.title}
+          draggable={false}
+          loading="lazy"
+          className="pointer-events-none h-56 w-full object-cover select-none"
+        />
+      ) : (
+        item.icon && (
+          <div className={`${round ? "m-0 p-0" : "mb-4 p-5"}`}>
+            <span className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-[#120F17]">
+              {item.icon}
+            </span>
+          </div>
+        )
+      )}
+      {/* fixed minimum on photo slides so every carousel ends up the same height */}
+      <div className={item.image ? "min-h-[214px] w-full p-5" : "p-5"}>
         <div className="mb-1 text-lg font-black text-white">{item.title}</div>
         <p className="text-sm text-white">{item.description}</p>
       </div>
