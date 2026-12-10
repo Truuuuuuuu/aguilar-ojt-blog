@@ -32,7 +32,7 @@ export function App() {
         </TabsContent>
 
         <TabsContent value="weekly">
-          <Weekly />
+          <Weekly onExplore={handleExplore} />
         </TabsContent>
 
         <TabsContent value="profile">

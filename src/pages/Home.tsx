@@ -271,7 +271,7 @@ const Home = ({ onExplore }: HomeProps) => {
             My OJT journey has been a valuable experience that allowed me to see
             how the knowledge and skills I learned in school can be applied in a
             real work environment. Throughout the training, I realized that
-            working professionally requires more than technical knowledge—it
+            working professionally requires more than technical knowledge, it
             also requires discipline, patience, communication, adaptability, and
             a willingness to learn. The tasks and challenges I encountered
             helped me become more confident in handling responsibilities and

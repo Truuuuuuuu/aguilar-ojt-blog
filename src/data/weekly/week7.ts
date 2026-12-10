@@ -1,17 +1,28 @@
 import type { WeeklyBlog } from "./types"
 
-// Week 7 — fill in the title, description and photos.
-// Put photos in public/weekly-images/week7/ then run `npm run thumbs`.
-// This week stays hidden on the site until it has a description or photos.
 const week7: WeeklyBlog = {
   id: 7,
-  title: "",
-  description: ``,
+  title: "Legazpi Branch Visit for PMS Implementation",
+  description: `This is our first service outside the main office, during this week we visited the Legazpi branch to conduct Preventive Maintenance Services (PMS) on their IT equipment. We performed cleaning and maintenance on various devices, including system units, printers, and cash counters. We also checked the equipment and organized the wirings in each workstation to ensure a cleaner and more organized setup.
+
+Through this activity, I gained hands-on experience in performing basic IT maintenance and learned the importance of regularly cleaning and maintaining computer equipment. I also realized that proper cable management helps keep workstations organized, prevents unnecessary cable clutter, and makes troubleshooting easier. This experience further improved my practical skills and understanding of maintaining IT equipment in an actual workplace environment.`,
   images: [
-    // {
-    //   image: "/weekly-images/week7/week7A.jpeg",
-    //   label: "Describe the photo",
-    // },
+    {
+      image: "/weekly-images/week7/week7A.jpeg",
+      label: "On the Way to Legazpi Branch",
+    },
+    {
+      image: "/weekly-images/week7/week7B.jpeg",
+      label: "Preparing System Unit for PMS",
+    },
+    {
+      image: "/weekly-images/week7/week7C.jpeg",
+      label: "Assembling the System Unit",
+    },
+    {
+      image: "/weekly-images/week7/week7D.jpeg",
+      label: "Setting up the System Unit after PMS",
+    },
   ],
 }
 

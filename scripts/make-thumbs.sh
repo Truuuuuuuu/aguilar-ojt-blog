@@ -5,6 +5,11 @@
 #   lg = 1600px long edge -> large views (accordion, carousel)
 # Re-run after adding new photos:  npm run thumbs
 set -euo pipefail
+
+if ! command -v sips >/dev/null 2>&1; then
+  echo "make-thumbs: 'sips' not found (not macOS) — using the committed thumbs."
+  exit 0
+fi
 cd "$(dirname "$0")/../public"
 
 for src in weekly-images/*/* co-intern/*; do
