@@ -3,9 +3,9 @@ import {
   useEffect,
   useState,
   useCallback,
-  CSSProperties,
-  KeyboardEvent,
-  MouseEvent,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
 } from "react"
 import { gsap } from "gsap"
 
