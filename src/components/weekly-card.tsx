@@ -72,8 +72,9 @@ const WeeklyCard = ({ id, title, description, imgSource }: WeeklyCardProps) => {
             parallax={0.6}
             lift={64}
             fade={0.6}
-            dim={0.55}
-            overlayColor="#060010"
+            // full-strength photos: phones have no hover to "light up" a tile
+            dim={1}
+            overlayColor="transparent"
             radius={14}
             roll={0}
             pauseOnHover={false}

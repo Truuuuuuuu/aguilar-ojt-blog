@@ -8,6 +8,7 @@ import Carousel from "@/components/Carousel"
 import { team } from "@/data/team"
 import weeklyBlogs from "@/data/weekly"
 import { thumb } from "@/lib/images"
+import { useIsDark } from "@/lib/use-is-dark"
 import { cctvWork, networkWork, systemUnitWork } from "@/data/worked-on"
 
 // The two heavy galleries are split into their own chunks and only fetched
@@ -84,9 +85,13 @@ interface HomeProps {
 }
 
 const Home = ({ onExplore }: HomeProps) => {
+  // The circular gallery paints its "Week N" labels in WebGL, so CSS theme
+  // colours don't reach them — pass the colour for the current theme.
+  const isDark = useIsDark()
+
   return (
     <div className="space-y-10">
-      <section className="flex h-screen w-full flex-col items-center md:h-auto md:flex-row md:pt-2">
+      <section className="flex min-h-svh w-full flex-col items-center md:min-h-0 md:flex-row md:pt-2">
         <div className="mt-5 flex w-full max-w-100 flex-col gap-5 px-8 md:mt-0">
           <ShinyText
             text="OJT ODYSSEY"
@@ -129,7 +134,7 @@ const Home = ({ onExplore }: HomeProps) => {
               <CircularGallery
                 items={circularItems}
                 bend={1}
-                textColor="#ffffff"
+                textColor={isDark ? "#ffffff" : "#171717"}
                 borderRadius={0.05}
                 scrollEase={0.05}
                 // Optionally load a custom font for the labels.
