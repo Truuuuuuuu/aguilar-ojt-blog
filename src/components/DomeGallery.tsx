@@ -850,6 +850,7 @@ export default function DomeGallery({
                     <img
                       src={it.src}
                       draggable={false}
+                      decoding="async"
                       alt={it.alt}
                       className="skeleton w-full h-full object-cover pointer-events-none"
                       style={{

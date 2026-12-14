@@ -12,7 +12,7 @@ if ! command -v sips >/dev/null 2>&1; then
 fi
 cd "$(dirname "$0")/../public"
 
-for src in weekly-images/*/* co-intern/*; do
+for src in weekly-images/*/* co-intern/* safadeco.jpeg; do
   case "$src" in *.png|*.PNG|*.jpg|*.jpeg|*.JPG|*.JPEG) ;; *) continue ;; esac
   base="${src%.*}"
   for pair in sm:640 lg:1600; do

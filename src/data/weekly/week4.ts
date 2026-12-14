@@ -18,7 +18,7 @@ Aside from document disposal, we also collected damaged and unusable IT equipmen
     },
     {
       image: "/weekly-images/week4/week4C.jpeg",
-      label: "Collecting Damage IT Equipment",
+      label: "Collecting Damaged IT Equipment",
     },
     {
       image: "/weekly-images/week4/week4D.jpeg",

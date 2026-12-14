@@ -50,19 +50,6 @@ const useMeasure = <T extends HTMLElement>() => {
   return [ref, size] as const
 }
 
-const preloadImages = async (urls: string[]): Promise<void> => {
-  await Promise.all(
-    urls.map(
-      (src) =>
-        new Promise<void>((resolve) => {
-          const img = new Image()
-          img.src = src
-          img.onload = img.onerror = () => resolve()
-        })
-    )
-  )
-}
-
 interface Item {
   id: string
   img: string
@@ -112,7 +99,6 @@ const Masonry: React.FC<MasonryProps> = ({
   )
 
   const [containerRef, { width }] = useMeasure<HTMLDivElement>()
-  const [imagesReady, setImagesReady] = useState(false)
 
   const getInitialPosition = (item: GridItem) => {
     const containerRect = containerRef.current?.getBoundingClientRect()
@@ -145,10 +131,6 @@ const Masonry: React.FC<MasonryProps> = ({
     }
   }
 
-  useEffect(() => {
-    preloadImages(items.map((i) => i.img)).then(() => setImagesReady(true))
-  }, [items])
-
   const grid = useMemo<GridItem[]>(() => {
     if (!width) return []
     const colHeights = new Array(columns).fill(0)
@@ -176,8 +158,11 @@ const Masonry: React.FC<MasonryProps> = ({
 
   const hasMounted = useRef(false)
 
+  // Tiles animate in as soon as the layout is known; each photo fills its own
+  // tile (over a skeleton shimmer) when it finishes downloading, instead of
+  // the whole grid waiting for the slowest photo.
   useLayoutEffect(() => {
-    if (!imagesReady) return
+    if (!grid.length) return
 
     grid.forEach((item, index) => {
       const selector = `[data-key="${item.id}"]`
@@ -217,7 +202,7 @@ const Masonry: React.FC<MasonryProps> = ({
     })
 
     hasMounted.current = true
-  }, [grid, imagesReady, stagger, animateFrom, blurToFocus, duration, ease])
+  }, [grid, stagger, animateFrom, blurToFocus, duration, ease])
 
   const handleMouseEnter = (id: string, element: HTMLElement) => {
     if (scaleOnHover) {
@@ -253,17 +238,6 @@ const Masonry: React.FC<MasonryProps> = ({
       className="relative hidden w-full md:flex"
       style={{ height: gridHeight || undefined }}
     >
-      {/* Placeholder tiles in the final layout while the photos download */}
-      {!imagesReady &&
-        grid.map((item) => (
-          <div
-            key={`skeleton-${item.id}`}
-            aria-hidden="true"
-            className="absolute skeleton rounded-[10px]"
-            style={{ left: item.x, top: item.y, width: item.w, height: item.h }}
-          />
-        ))}
-
       {grid.map((item) => (
         <div
           key={item.id}
@@ -274,10 +248,14 @@ const Masonry: React.FC<MasonryProps> = ({
           onMouseEnter={(e) => handleMouseEnter(item.id, e.currentTarget)}
           onMouseLeave={(e) => handleMouseLeave(item.id, e.currentTarget)}
         >
-          <div
-            className="relative h-full w-full rounded-[10px] bg-cover bg-center text-[10px] leading-[10px] uppercase shadow-[0px_10px_50px_-10px_rgba(0,0,0,0.2)]"
-            style={{ backgroundImage: `url(${item.img})` }}
-          >
+          <div className="relative h-full w-full overflow-hidden rounded-[10px] text-[10px] leading-[10px] uppercase shadow-[0px_10px_50px_-10px_rgba(0,0,0,0.2)]">
+            <img
+              src={item.img}
+              alt=""
+              draggable={false}
+              decoding="async"
+              className="block h-full w-full skeleton object-cover object-center"
+            />
             {colorShiftOnHover && (
               <div className="color-overlay pointer-events-none absolute inset-0 rounded-[10px] bg-gradient-to-tr from-pink-500/50 to-sky-500/50 opacity-0" />
             )}

@@ -31,14 +31,4 @@ export const profile = {
       org: "SAFADECO",
     },
   ],
-
-  stack: [
-    "TypeScript",
-    "React",
-    "Tailwind CSS",
-    "Vite",
-    "Git",
-    "CCTV setup",
-    "Printer troubleshooting",
-  ],
 }

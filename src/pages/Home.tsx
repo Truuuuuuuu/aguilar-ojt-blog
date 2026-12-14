@@ -1,14 +1,19 @@
+import { lazy, Suspense } from "react"
 import Masonry from "@/components/Masonry"
-import CircularGallery from "@/components/CircularGallery"
+import LazyMount from "@/components/LazyMount"
 import CountUp from "@/components/CountUp"
 import ShinyText from "@/components/ShinyText"
 import TiltedCard from "@/components/TiltedCard"
-import DomeGallery from "@/components/DomeGallery"
 import Carousel from "@/components/Carousel"
 import { team } from "@/data/team"
 import weeklyBlogs from "@/data/weekly"
 import { thumb } from "@/lib/images"
 import { cctvWork, networkWork, systemUnitWork } from "@/data/worked-on"
+
+// The two heavy galleries are split into their own chunks and only fetched
+// once the visitor scrolls near them (see LazyMount below).
+const CircularGallery = lazy(() => import("@/components/CircularGallery"))
+const DomeGallery = lazy(() => import("@/components/DomeGallery"))
 
 // Tile heights for the 16-tile hero grid (also caps how many photos it shows)
 const masonryHeights = [
@@ -39,40 +44,46 @@ const heroItems = (() => {
     }))
 })()
 
+// Static gallery data, built once at module load. Building these inside the
+// component gave them a new identity on every render, which made
+// CircularGallery tear down and rebuild its whole WebGL scene.
+
+// Dome: interleave weeks (1st photo of weeks 1-12, then 2nd photo of each,
+// ...) so every part of the dome mixes all weeks instead of one week per area.
+const maxPerWeek = Math.max(...weeklyBlogs.map((w) => w.images.length))
+const interleavedPhotos = Array.from({ length: maxPerWeek }, (_, round) =>
+  weeklyBlogs.flatMap((week) =>
+    week.images[round] ? [{ ...week.images[round], week: week.id }] : []
+  )
+).flat()
+
+const domeImages = interleavedPhotos.map((photo) => ({
+  src: thumb(photo.image),
+  alt: photo.label,
+}))
+
+// Circular gallery: each photo is a WebGL texture, so keep the count modest
+// and use the small (640px) copies — that's plenty for a phone screen.
+const CIRCULAR_MAX = 20
+const circularItems = interleavedPhotos.slice(0, CIRCULAR_MAX).map((photo) => ({
+  image: thumb(photo.image),
+  text: `Week ${photo.week}`,
+}))
+
+// "05 - What I worked on" carousels, using the resized photo copies
+const workTopics = [cctvWork, networkWork, systemUnitWork].map((topic) => ({
+  title: topic.title,
+  slides: topic.slides.map((slide) => ({
+    ...slide,
+    image: thumb(slide.image),
+  })),
+}))
+
 interface HomeProps {
   onExplore: (tab: string) => void
 }
 
 const Home = ({ onExplore }: HomeProps) => {
-  const allPhotos = weeklyBlogs.flatMap((week) =>
-    week.images.map((img) => ({ ...img, week: week.id }))
-  )
-
-  // Dome: interleave weeks (1st photo of weeks 1-12, then 2nd photo of each,
-  // ...) so every part of the dome mixes all weeks instead of one week per area.
-  const maxPerWeek = Math.max(...weeklyBlogs.map((w) => w.images.length))
-  const domeImages = Array.from({ length: maxPerWeek }, (_, round) =>
-    weeklyBlogs.flatMap((week) =>
-      week.images[round] ? [week.images[round]] : []
-    )
-  )
-    .flat()
-    .map((photo) => ({ src: thumb(photo.image), alt: photo.label }))
-
-  const circularItems = allPhotos.map((photo) => ({
-    image: thumb(photo.image, "lg"),
-    text: `Week ${photo.week}`,
-  }))
-
-  // "05 - What I worked on" carousels, using the resized photo copies
-  const workTopics = [cctvWork, networkWork, systemUnitWork].map((topic) => ({
-    title: topic.title,
-    slides: topic.slides.map((slide) => ({
-      ...slide,
-      image: thumb(slide.image),
-    })),
-  }))
-
   return (
     <div className="space-y-10">
       <section className="flex h-screen w-full flex-col items-center md:h-auto md:flex-row md:pt-2">
@@ -113,18 +124,22 @@ const Home = ({ onExplore }: HomeProps) => {
           colorShiftOnHover={false}
         />
         <div className="relative -mt-25 h-150 w-full md:hidden">
-          <CircularGallery
-            items={circularItems}
-            bend={1}
-            textColor="#ffffff"
-            borderRadius={0.05}
-            scrollEase={0.05}
-            // Optionally load a custom font for the labels.
-            // Accepts a stylesheet URL (e.g. Google Fonts) or a direct font file.
-            fontUrl=""
-            font="bold 30px Orbitron"
-            scrollSpeed={2}
-          />
+          <LazyMount className="h-full w-full">
+            <Suspense fallback={null}>
+              <CircularGallery
+                items={circularItems}
+                bend={1}
+                textColor="#ffffff"
+                borderRadius={0.05}
+                scrollEase={0.05}
+                // Optionally load a custom font for the labels.
+                // Accepts a stylesheet URL (e.g. Google Fonts) or a direct font file.
+                fontUrl=""
+                font="bold 30px Orbitron"
+                scrollSpeed={2}
+              />
+            </Suspense>
+          </LazyMount>
         </div>
       </section>
 
@@ -197,8 +212,12 @@ const Home = ({ onExplore }: HomeProps) => {
             Salvacion Farmers Development Cooperative
           </p>
           <img
-            src="safadeco.jpeg"
-            alt="safadeco"
+            src={thumb("/safadeco.jpeg")}
+            srcSet={`${thumb("/safadeco.jpeg")} 640w, ${thumb("/safadeco.jpeg", "lg")} 1600w`}
+            sizes="(min-width: 768px) 520px, 100vw"
+            alt="SAFADECO"
+            loading="lazy"
+            decoding="async"
             className="aspect-[2035/1380] w-full skeleton object-cover md:h-100 md:w-130"
           />
         </div>
@@ -241,15 +260,19 @@ const Home = ({ onExplore }: HomeProps) => {
         </p>
 
         <div className="mt-2 h-screen">
-          <DomeGallery
-            images={domeImages}
-            fit={0.8}
-            minRadius={600}
-            maxVerticalRotationDeg={0}
-            segments={34}
-            dragDampening={2}
-            grayscale={false}
-          />
+          <LazyMount className="h-full w-full">
+            <Suspense fallback={null}>
+              <DomeGallery
+                images={domeImages}
+                fit={0.8}
+                minRadius={600}
+                maxVerticalRotationDeg={0}
+                segments={20}
+                dragDampening={2}
+                grayscale={false}
+              />
+            </Suspense>
+          </LazyMount>
         </div>
 
         <div className="flex w-full items-center justify-center p-5">
@@ -297,11 +320,11 @@ const Home = ({ onExplore }: HomeProps) => {
             My OJT journey has been a valuable experience that allowed me to see
             how the knowledge and skills I learned in school can be applied in a
             real work environment. Throughout the training, I realized that
-            working professionally requires more than technical knowledge, it
+            working professionally requires more than technical knowledge; it
             also requires discipline, patience, communication, adaptability, and
             a willingness to learn. The tasks and challenges I encountered
             helped me become more confident in handling responsibilities and
-            taught me how important it is to be organized, attentive to details,
+            taught me how important it is to be organized, attentive to detail,
             and open to feedback.
           </p>
 

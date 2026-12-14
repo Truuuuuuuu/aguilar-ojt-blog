@@ -66,24 +66,24 @@ export const networkWork: WorkTopic = {
   slides: [
     {
       id: 1,
+      title: "PC Setup & Networking",
+      description:
+        "Set up relocated computers and reconnected them to the network at the Casiguran branch.",
+      image: "/weekly-images/week5/week5B.jpeg",
+    },
+    {
+      id: 2,
       title: "Making a LAN Cable",
       description:
         "Cut, arranged and crimped RJ45 connectors to build working LAN cables from scratch.",
       image: "/weekly-images/week11/week11A.jpeg",
     },
     {
-      id: 2,
+      id: 3,
       title: "Restoring Internet Connection",
       description:
         "Fixed the cashier's lost connection at Salvacion Mart by re-crimping its LAN cable.",
       image: "/weekly-images/week9/week9B.jpeg",
-    },
-    {
-      id: 3,
-      title: "PC Setup & Networking",
-      description:
-        "Set up relocated computers and reconnected them to the network at the Casiguran branch.",
-      image: "/weekly-images/week5/week5B.jpeg",
     },
     {
       id: 4,

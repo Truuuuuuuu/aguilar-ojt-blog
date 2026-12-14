@@ -3,7 +3,7 @@ import type { WeeklyBlog } from "./types"
 const week1: WeeklyBlog = {
   id: 1,
   title: "Genesis",
-  description: `My first week of internship was focused on getting familiar with the workplace and assisting with various     administrative and technical tasks. I helped organize documents and prepare materials for an upcoming event. These activities taught me the importance of being organized, attentive to details, and prepared when working in a professional environment.
+  description: `My first week of internship was focused on getting familiar with the workplace and assisting with various administrative and technical tasks. I helped organize documents and prepare materials for an upcoming event. These activities taught me the importance of being organized, attentive to detail, and prepared when working in a professional environment.
 
       I also had the opportunity to perform printer maintenance and troubleshooting. I assisted in identifying and resolving common printer issues to keep the equipment working properly. This experience helped me improve my problem-solving skills and showed me the importance of maintaining workplace equipment to avoid disruptions.
 
@@ -12,11 +12,11 @@ const week1: WeeklyBlog = {
     { image: "/weekly-images/week1/week1A.png", label: "Organizing Docs" },
     {
       image: "/weekly-images/week1/week1B.png",
-      label: "Helping prepare for the event",
+      label: "Helping Prepare for the Event",
     },
     {
       image: "/weekly-images/week1/week1C.png",
-      label: "Printer maintenance & troubleshooting",
+      label: "Printer Maintenance & Troubleshooting",
     },
     {
       image: "/weekly-images/week1/week1D.jpeg",

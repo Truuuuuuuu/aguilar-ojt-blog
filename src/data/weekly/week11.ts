@@ -18,11 +18,11 @@ Through these activities, I gained more hands-on experience in network cabling, 
     },
     {
       image: "/weekly-images/week11/week11C.jpeg",
-      label: "Inserting the LAN Cable to the Data Cabinet",
+      label: "Inserting the LAN Cable into the Data Cabinet",
     },
     {
       image: "/weekly-images/week11/week11D.jpeg",
-      label: "Adding new CCTV Camera",
+      label: "Adding a New CCTV Camera",
     },
   ],
 }

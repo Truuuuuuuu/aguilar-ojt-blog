@@ -44,7 +44,7 @@ const Footer = ({ onExplore }: FooterProps) => {
               target="_blank"
               className="hover:text-gray-600"
             >
-              Github
+              GitHub
             </a>
           </li>
           <li>

@@ -99,8 +99,8 @@ const Profile = ({ onExplore }: ProfileProps) => {
           </h1>
           <div className="space-y-4 text-[15px] leading-8 text-muted-foreground">
             <p>
-              I'm an aspiring <Chip icon={<Code />}>IT professional</Chip>{" "}
-              currently doing my <Chip icon={<Briefcase />}>OJT</Chip> at{" "}
+              I'm an aspiring <Chip icon={<Code />}>IT professional</Chip> who
+              recently completed my <Chip icon={<Briefcase />}>OJT</Chip> at{" "}
               <Chip icon={<Building2 />}>SAFADECO</Chip>. I'm interested in
               technology, <Chip icon={<Palette />}>creative projects</Chip>, and
               learning new things.
@@ -196,7 +196,7 @@ const Profile = ({ onExplore }: ProfileProps) => {
         </ul>
       </section>
 
-      {/* 02 — experience + stack */}
+      {/* 02 — experience */}
       <section className="mt-24">
         <SectionHeader index="02" title="experience" />
         <ul className="border-t">
@@ -215,20 +215,6 @@ const Profile = ({ onExplore }: ProfileProps) => {
             </li>
           ))}
         </ul>
-
-        <p className="mt-8 mb-4 text-[11px] tracking-widest text-muted-foreground uppercase">
-          Stack
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {profile.stack.map((tool) => (
-            <span
-              key={tool}
-              className="rounded-md border px-2.5 py-1 text-[13px] text-foreground/80"
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
       </section>
 
       {/* 03 — say hello */}

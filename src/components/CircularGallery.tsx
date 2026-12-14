@@ -535,6 +535,7 @@ class App {
   screen!: { width: number; height: number }
   viewport!: { width: number; height: number }
   raf: number = 0
+  running: boolean = false
 
   boundOnResize!: () => void
   boundOnWheel!: (e: Event) => void
@@ -563,13 +564,14 @@ class App {
     this.scrollSpeed = scrollSpeed
     this.scroll = { ease: scrollEase, current: 0, target: 0, last: 0 }
     this.onCheckDebounce = debounce(this.onCheck.bind(this), 200)
+    this.update = this.update.bind(this)
     this.createRenderer()
     this.createCamera()
     this.createScene()
     this.onResize()
     this.createGeometry()
     this.createMedias(items, bend, textColor, borderRadius, font)
-    this.update()
+    this.play()
     this.addEventListeners()
   }
 
@@ -659,7 +661,12 @@ class App {
       },
     ]
     const galleryItems = items && items.length ? items : defaultItems
-    this.mediasImages = galleryItems.concat(galleryItems)
+    // The loop needs enough tiles to wrap around seamlessly; only duplicate
+    // short lists. Every tile is its own GPU texture, so don't double big ones.
+    this.mediasImages =
+      galleryItems.length < 10
+        ? galleryItems.concat(galleryItems)
+        : galleryItems
     this.medias = this.mediasImages.map((data, index) => {
       return new Media({
         geometry: this.planeGeometry,
@@ -765,7 +772,22 @@ class App {
     }
     this.renderer.render({ scene: this.scene, camera: this.camera })
     this.scroll.last = this.scroll.current
-    this.raf = window.requestAnimationFrame(this.update.bind(this))
+    if (this.running) {
+      this.raf = window.requestAnimationFrame(this.update)
+    }
+  }
+
+  /** Start the render loop (no-op if already running). */
+  play() {
+    if (this.running) return
+    this.running = true
+    this.raf = window.requestAnimationFrame(this.update)
+  }
+
+  /** Pause the render loop, e.g. while the gallery is off-screen. */
+  pause() {
+    this.running = false
+    window.cancelAnimationFrame(this.raf)
   }
 
   addEventListeners() {
@@ -776,14 +798,21 @@ class App {
     this.boundOnTouchUp = this.onTouchUp.bind(this)
     this.boundOnKeyDown = this.onKeyDown.bind(this)
 
+    // Drags and wheel only start on the gallery itself; move/up stay on the
+    // window so a drag that leaves the gallery still ends cleanly (they return
+    // early when no drag is active).
+    const passive = { passive: true }
     window.addEventListener("resize", this.boundOnResize)
-    window.addEventListener("mousewheel", this.boundOnWheel)
-    window.addEventListener("wheel", this.boundOnWheel)
-    window.addEventListener("mousedown", this.boundOnTouchDown)
+    this.container.addEventListener("wheel", this.boundOnWheel, passive)
+    this.container.addEventListener("mousedown", this.boundOnTouchDown)
+    this.container.addEventListener(
+      "touchstart",
+      this.boundOnTouchDown,
+      passive
+    )
     window.addEventListener("mousemove", this.boundOnTouchMove)
     window.addEventListener("mouseup", this.boundOnTouchUp)
-    window.addEventListener("touchstart", this.boundOnTouchDown)
-    window.addEventListener("touchmove", this.boundOnTouchMove)
+    window.addEventListener("touchmove", this.boundOnTouchMove, passive)
     window.addEventListener("touchend", this.boundOnTouchUp)
 
     this.container?.addEventListener(
@@ -794,14 +823,13 @@ class App {
   }
 
   destroy() {
-    window.cancelAnimationFrame(this.raf)
+    this.pause()
     window.removeEventListener("resize", this.boundOnResize)
-    window.removeEventListener("mousewheel", this.boundOnWheel)
-    window.removeEventListener("wheel", this.boundOnWheel)
-    window.removeEventListener("mousedown", this.boundOnTouchDown)
+    this.container.removeEventListener("wheel", this.boundOnWheel)
+    this.container.removeEventListener("mousedown", this.boundOnTouchDown)
+    this.container.removeEventListener("touchstart", this.boundOnTouchDown)
     window.removeEventListener("mousemove", this.boundOnTouchMove)
     window.removeEventListener("mouseup", this.boundOnTouchUp)
-    window.removeEventListener("touchstart", this.boundOnTouchDown)
     window.removeEventListener("touchmove", this.boundOnTouchMove)
     window.removeEventListener("touchend", this.boundOnTouchUp)
     if (
@@ -813,6 +841,8 @@ class App {
         this.renderer.gl.canvas as HTMLCanvasElement
       )
     }
+    // Free the GPU textures right away instead of waiting for GC.
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext()
     if (this.container) {
       this.container.removeEventListener(
         "keydown",
@@ -847,8 +877,20 @@ export default function CircularGallery({
   const containerRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!containerRef.current) return
+    const container = containerRef.current
     let app: App | undefined
     let isMounted = true
+    let onScreen = false
+
+    // Only run the WebGL render loop while the gallery is on screen.
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      if (!app) return
+      if (onScreen) app.play()
+      else app.pause()
+    })
+    io.observe(container)
+
     resolveFont(font, fontUrl).then((resolvedFont) => {
       if (!isMounted || !containerRef.current) return
       app = new App(containerRef.current, {
@@ -860,9 +902,11 @@ export default function CircularGallery({
         scrollSpeed,
         scrollEase,
       })
+      if (!onScreen) app.pause()
     })
     return () => {
       isMounted = false
+      io.disconnect()
       if (app) app.destroy()
     }
   }, [
