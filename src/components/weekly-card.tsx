@@ -1,6 +1,7 @@
 import AccordionGallery from "./AccordionGallery"
 import { thumb } from "@/lib/images"
 import DriftWall from "./DriftWall"
+import LazyMount from "./LazyMount"
 
 type WeeklyImages = {
   image: string
@@ -29,33 +30,39 @@ const WeeklyCard = ({ id, title, description, imgSource }: WeeklyCardProps) => {
       <h1 className="mb-5 text-2xl font-semibold sm:text-3xl md:text-4xl">
         {String(id).padStart(2, "0")} — {title}
       </h1>
+      {/* Each gallery is only built once its week scrolls near the screen, and
+          only the one for this screen size (the other's wrapper is
+          display:none, so it never mounts). Building all 12 weeks of both
+          galleries up front made switching to this tab slow on phones. */}
       {imgSource.length > 0 && (
-        <AccordionGallery
-          items={imgSource.map((img) => ({
-            ...img,
-            image: thumb(img.image, "lg"),
-          }))}
-          defaultIndex={2}
-          expandRatio={0.52}
-          trigger="hover"
-          accentColor="#ffffff"
-          overlayColor="#060010"
-          textColor="#ffffff"
-          grayscale
-          showLabels
-          duration={0.6}
-          ease="power3.out"
-          parallax={0.5}
-          tilt={8}
-          stagger={0.06}
-          height={460}
-          gap={10}
-          radius={16}
-          orientation="horizontal"
-        />
+        <LazyMount className="hidden h-[460px] md:block">
+          <AccordionGallery
+            items={imgSource.map((img) => ({
+              ...img,
+              image: thumb(img.image, "lg"),
+            }))}
+            defaultIndex={2}
+            expandRatio={0.52}
+            trigger="hover"
+            accentColor="#ffffff"
+            overlayColor="#060010"
+            textColor="#ffffff"
+            grayscale
+            showLabels
+            duration={0.6}
+            ease="power3.out"
+            parallax={0.5}
+            tilt={8}
+            stagger={0.06}
+            height={460}
+            gap={10}
+            radius={16}
+            orientation="horizontal"
+          />
+        </LazyMount>
       )}
       {driftWall.length > 0 && (
-        <div className="block h-100 md:hidden">
+        <LazyMount className="block h-100 md:hidden">
           <DriftWall
             items={driftWall}
             columns={5}
@@ -80,7 +87,7 @@ const WeeklyCard = ({ id, title, description, imgSource }: WeeklyCardProps) => {
             pauseOnHover={false}
             grayscale={false}
           />
-        </div>
+        </LazyMount>
       )}
 
       <div className="mt-5 text-justify leading-relaxed font-light whitespace-pre-line">

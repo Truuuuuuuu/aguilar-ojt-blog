@@ -3,10 +3,18 @@ import Home from "./pages/Home"
 import Weekly from "./pages/Weekly"
 import Profile from "./pages/Profile"
 import Footer from "./components/Footer"
-import { useState } from "react"
+import { useLayoutEffect, useState } from "react"
 
 export function App() {
   const [activeTab, setActiveTab] = useState("home")
+
+  // Opening the Profile tab (from the tab bar, footer or any "explore" link)
+  // always starts at the top of the page instead of the previous scroll spot.
+  useLayoutEffect(() => {
+    if (activeTab === "profile") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" })
+    }
+  }, [activeTab])
 
   const handleExplore = (tab: string) => {
     setActiveTab(tab)
