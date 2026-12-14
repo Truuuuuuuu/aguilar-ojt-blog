@@ -223,10 +223,29 @@ const DriftWall = ({
       rafRef.current = requestAnimationFrame(animate)
     }
 
-    rafRef.current = requestAnimationFrame(animate)
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
+    // Only animate while the wall is on screen. A hidden wall (display: none,
+    // e.g. on desktop) never intersects, so its loop never runs.
+    const start = () => {
+      if (rafRef.current !== null) return
+      lastTsRef.current = null
+      rafRef.current = requestAnimationFrame(animate)
+    }
+    const stop = () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
       rafRef.current = null
+    }
+    const container = containerRef.current
+    const io = container
+      ? new IntersectionObserver(([entry]) =>
+          entry.isIntersecting ? start() : stop()
+        )
+      : null
+    if (io && container) io.observe(container)
+    else start()
+
+    return () => {
+      io?.disconnect()
+      stop()
       lastTsRef.current = null
     }
   }, [

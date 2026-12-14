@@ -213,7 +213,7 @@ const Home = ({ onExplore }: HomeProps) => {
           </p>
           <img
             src={thumb("/safadeco.jpeg")}
-            srcSet={`${thumb("/safadeco.jpeg")} 640w, ${thumb("/safadeco.jpeg", "lg")} 1600w`}
+            srcSet={`${thumb("/safadeco.jpeg")} 640w, ${thumb("/safadeco.jpeg", "lg")} 1200w`}
             sizes="(min-width: 768px) 520px, 100vw"
             alt="SAFADECO"
             loading="lazy"
